@@ -6,25 +6,20 @@ import time
 # --- CONFIG & SECURITY ---
 # Pro-tip: In a real job, you'd use st.secrets for this!
 # Remove the "AIza..." string entirely!
+# --- CONFIG & SECURITY ---
 try:
+    # 1. Get the key from secrets
     API_KEY = st.secrets["GEMINI_API_KEY"]
+    
+    # 2. Configure Google AI
     genai.configure(api_key=API_KEY)
+    
+    # 3. Create the model instance ONCE
     model = genai.GenerativeModel('gemini-2.5-flash')
+    
 except Exception as e:
-    st.error("🔑 API Key not found in Secrets!") 
-
-def setup_model():
-    try:
-        genai.configure(api_key=API_KEY)
-        # --- CHANGED MODEL NAMES FOR 2026 ---
-        # gemini-2.5-flash: Best for most free-tier apps
-        # gemini-3-flash-preview: If you want the absolute latest tech
-        return genai.GenerativeModel('gemini-2.5-flash') 
-    except Exception as e:
-        st.error("🔑 API Configuration Error.")
-        return None
-
-model = setup_model()
+    st.error("🔑 API Key not found in Secrets! Please check your Streamlit Dashboard or secrets.toml.")
+    model = None  # Prevents the app from crashing later
 
 # --- PAGE SETUP ---
 st.set_page_config(page_title="Eco-Chef AI | Zero Waste", page_icon="🌱", layout="wide")
