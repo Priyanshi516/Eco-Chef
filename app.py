@@ -5,7 +5,7 @@ import time
 
 # --- CONFIG & SECURITY ---
 # Pro-tip: In a real job, you'd use st.secrets for this!
-API_KEY = "AIzaSyCFL4rkLpIA8IKkNgG0HWRErjtW25Tznek" 
+API_KEY = "AIzaSyAPzECYuJz6gq60mG__Tal55wSfrOsUhgw" 
 
 def setup_model():
     try:
@@ -100,10 +100,10 @@ with col2:
                     st.balloons()
 
                 except Exception as e:
-                    if "429" in str(e):
-                        st.error("⚠️ **API Busy (Quota Exceeded).** Since this is a Free Tier, please wait 30 seconds and try again!")
-                    else:
-                        st.error(f"An unexpected error occurred: {e}")
+                       if "429" in str(e):
+                          st.error("🚦 **Traffic Jam!** Google's free tier is a bit busy. Please wait 30 seconds—Chef Gemini is taking a quick breather!")
+                       else:
+                          st.error(f"An unexpected error occurred: {e}")
 
 st.divider()
 st.caption("Developed with ❤️ for the Planet")
