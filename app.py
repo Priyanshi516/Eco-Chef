@@ -5,7 +5,13 @@ import time
 
 # --- CONFIG & SECURITY ---
 # Pro-tip: In a real job, you'd use st.secrets for this!
-API_KEY = "AIzaSyAPzECYuJz6gq60mG__Tal55wSfrOsUhgw" 
+# Remove the "AIza..." string entirely!
+try:
+    API_KEY = st.secrets["GEMINI_API_KEY"]
+    genai.configure(api_key=API_KEY)
+    model = genai.GenerativeModel('gemini-2.5-flash')
+except Exception as e:
+    st.error("🔑 API Key not found in Secrets!") 
 
 def setup_model():
     try:
